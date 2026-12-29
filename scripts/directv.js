@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 
-const DIRECTV_URL = "https://www.www.directv.com.co/guia/guia.aspx/GetProgramming";
+const DIRECTV_URL = "https://www.directv.com.co/guia/guia.aspx/GetProgramming";
 const BOGOTA_OFFSET = "-05:00";
 const DAY_MS = 86400000;
 
