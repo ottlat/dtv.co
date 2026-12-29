@@ -79,7 +79,7 @@ if (!xml.includes("</tv>")) throw new Error("XMLTV incompleto.");
 const report = {
   generatedAt: new Date().toISOString(),
   source: "DIRECTV Colombia",
-  timezoneSource: "America/Lima (UTC-05:00)",
+  timezoneSource: "America/Bogota (UTC-05:00)",
   outputTimezone: "UTC (+0000)",
   status,
   extractionError,
