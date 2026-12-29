@@ -3,7 +3,7 @@ import { gzipSync } from "node:zlib";
 import { collectDirectv, escXml } from "./directv.js";
 
 const PREFIX = "directv.co.";
-const PREVIOUS_URL = "https://raw.githubusercontent.com/ottlat/dtv.pe/gh-pages/epg.xml";
+const PREVIOUS_URL = "https://raw.githubusercontent.com/ottlat/dtv.co/gh-pages/epg.xml";
 
 function renderChannel(c) {
   return '  <channel id="' + escXml(c.id) + '">\n' +
@@ -19,8 +19,8 @@ function renderProgramme(p) {
     '  </programme>';
 }
 function extractPrevious(xml) {
-  const channels = xml.match(/<channel id="directv\.pe\.[^"]+">[\s\S]*?<\/channel>/g) || [];
-  const programmes = xml.match(/<programme\b(?=[^>]*\bchannel="directv\.pe\.[^"]+")[^>]*>[\s\S]*?<\/programme>/g) || [];
+  const channels = xml.match(/<channel id="directv\.co.[^"]+">[\s\S]*?<\/channel>/g) || [];
+  const programmes = xml.match(/<programme\b(?=[^>]*\bchannel="directv\.co.[^"]+")[^>]*>[\s\S]*?<\/programme>/g) || [];
   if (channels.length < 50 || programmes.length < 500) {
     throw new Error("La guía anterior no contiene una cobertura DIRECTV Colombia suficiente.");
   }
@@ -74,7 +74,7 @@ for (const rows of groups.values()) {
     if (!furthest || p.stop > furthest.stop) furthest = p;
   }
 }
-const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n<tv generator-info-name="ottlat/dtv.pe" generator-info-url="https://github.com/ottlat/dtv.pe">\n' + channelXml + "\n" + programmeXml + "\n</tv>\n";
+const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE tv SYSTEM "xmltv.dtd">\n<tv generator-info-name="ottlat/dtv.co" generator-info-url="https://github.com/ottlat/dtv.co">\n' + channelXml + "\n" + programmeXml + "\n</tv>\n";
 if (!xml.includes("</tv>")) throw new Error("XMLTV incompleto.");
 const report = {
   generatedAt: new Date().toISOString(),
