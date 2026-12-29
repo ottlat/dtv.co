@@ -19,8 +19,8 @@ function renderProgramme(p) {
     '  </programme>';
 }
 function extractPrevious(xml) {
-  const channels = xml.match(/<channel id="directv\.co.[^"]+">[\s\S]*?<\/channel>/g) || [];
-  const programmes = xml.match(/<programme\b(?=[^>]*\bchannel="directv\.co.[^"]+")[^>]*>[\s\S]*?<\/programme>/g) || [];
+  const channels = xml.match(/<channel id="directv\.co\.[^"]+">[\s\S]*?<\/channel>/g) || [];
+  const programmes = xml.match(/<programme\b(?=[^>]*\bchannel="directv\.co\.[^"]+")[^>]*>[\s\S]*?<\/programme>/g) || [];
   if (channels.length < 50 || programmes.length < 500) {
     throw new Error("La guía anterior no contiene una cobertura DIRECTV Colombia suficiente.");
   }
@@ -43,7 +43,7 @@ try {
 } catch (error) {
   extractionError = error.message;
   console.error("Falló la extracción DIRECTV Colombia:", extractionError);
-  const response = await fetch(PREVIOUS_URL, { headers: { "user-agent": "ottlat-dtv-pe-epg/1.0" }, signal: AbortSignal.timeout(30000) });
+  const response = await fetch(PREVIOUS_URL, { headers: { "user-agent": "ottlat-dtv-co-epg/1.0" }, signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error("No hay guía anterior publicada para respaldo; se cancela la publicación. Causa: " + extractionError);
   const previous = extractPrevious(await response.text());
   channelXml = previous.channelXml;
