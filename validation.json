@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2027-01-02T06:37:28.082Z",
+  "source": "DIRECTV Colombia",
+  "timezoneSource": "America/Bogota (UTC-05:00)",
+  "outputTimezone": "UTC (+0000)",
+  "status": "actualizado",
+  "extractionError": null,
+  "totalChannels": 369,
+  "totalProgrammes": 30009,
+  "overlappingProgrammes": 0,
+  "channelIdPrefix": "directv.co.",
+  "foreignCountryIds": 0
+}
